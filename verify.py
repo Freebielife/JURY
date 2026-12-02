@@ -6,6 +6,7 @@ from pathlib import Path
 
 from assets import MASTER
 from trades import POOLS
+from scripts.project_runtime import embedded_snapshot
 
 root = Path(__file__).resolve().parent
 snapshot = json.loads((root / "data/snapshot.json").read_text())
@@ -39,6 +40,6 @@ if "rates" in snapshot:
     assert all(0 < price < 1000 for _, price in rates)
 page = (root / "index.html").read_text()
 payload = re.search(r'<script id="snapshot" type="application/json">(.*?)</script>', page, re.S)
-assert payload and json.loads(payload[1]) == snapshot
+assert payload and json.loads(payload[1]) == embedded_snapshot(snapshot)
 assert not any(token in page for token in ("/*APP*/", "/*STYLE*/", "/*LOADER*/", "/*MARKET_CAP*/", "__PROJECT_ART__"))
 print("Snapshot and standalone page validated.")

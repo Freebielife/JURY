@@ -44,3 +44,8 @@ test('USD stays empty without rates and TON remains available',()=>{
  assert.equal(marketCapSeries(s,100,60,'USD').latestCap,null);
  assert.equal(marketCapSeries(s,100).latestCap,10000);
 });
+test('configured primary pool controls valuation',()=>{
+ const s=snapshot([{...row(190,50),pool:'primary'}, {...row(195,1),pool:'other'}]);
+ s.methodology={primary_pool:'primary'};
+ assert.equal(marketCapSeries(s,100).latestCap,20000);
+});

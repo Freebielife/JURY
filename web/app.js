@@ -1014,11 +1014,11 @@ function renderPools(){
   const grid=$("discoveredPools");
   grid.replaceChildren();
   const labels={
-    pool:"Пул", analytics:"Аналитика", contract:"Контракт", liquidity:"Ликвидность", checked:"Проверено по GeckoTerminal"
+    pool:"Пул", analytics:"Аналитика", contract:"Контракт", liquidity:"Ликвидность", checked:"Источник: DEX Screener"
   };
-  const english={pool:"Pool", analytics:"Analytics", contract:"Contract", liquidity:"Liquidity", checked:"Checked via GeckoTerminal"};
+  const english={pool:"Pool", analytics:"Analytics", contract:"Contract", liquidity:"Liquidity", checked:"Source: DEX Screener"};
   const words=lang==="ru"?labels:english;
-  $("poolChecked").textContent="";
+  $("poolChecked").textContent=section?.source=== "DEX Screener" ? words.checked : "";
   const indexed=new Map((section?.rows||[]).map(pool=>[rawLookupAddress(pool.address),pool]));
   for(const card of document.querySelectorAll("#pools .knownPools .poolCard")){
     card.querySelector(".poolLiquidity")?.remove();
@@ -1042,7 +1042,7 @@ function renderPools(){
     const actions=el("div",undefined,"poolActions");
     const dex=/dedust/i.test(pool.dex)?"dedust":/ston/i.test(pool.dex)?"ston":null;
     if(dex)actions.append(link("https://"+(dex==="dedust"?"dedust.io":"app.ston.fi")+"/pools/"+encodeURIComponent(pool.address),words.pool));
-    actions.append(link("https://www.geckoterminal.com/ton/pools/"+encodeURIComponent(pool.address),words.analytics),
+    actions.append(link("https://dexscreener.com/ton/"+encodeURIComponent(pool.address),words.analytics),
       link("https://gram.org/address/"+encodeURIComponent(pool.address),words.contract));
     card.append(actions);
     if(pool.liquidityUsd!=null)card.append(el("p",words.liquidity+" · $"+format(pool.liquidityUsd,2),"poolLiquidity"));

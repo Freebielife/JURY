@@ -5,8 +5,16 @@ from urllib.parse import urlencode
 
 from assets import MASTER_RAW, fetch, raw_address, token_amount, native_amount
 
-PRIMARY = None
-POOLS = {}
+PRIMARY = 'EQBSjZLmojVcR7c8rMmvWNkhju4gWD-Klt0QnsUUIZMcaezW'
+POOLS = {
+    'EQBSjZLmojVcR7c8rMmvWNkhju4gWD-Klt0QnsUUIZMcaezW': ('dedust', 'DeDust'),
+    'EQBKkUTE675HzYjRrm-Daxlnk3F-8vDUt79lFhqJG3jfaDSK': ('dedust', 'DeDust'),
+    'EQB3mFpnHxwnBTsEEiC1T5-swEXMIuXwvI8MrP7nkMvDNEU-': ('dedust', 'DeDust'),
+    'EQA0SP7dEI9oRQIOOjNwMUVSh-YQNXqV_Q2dfUDHlERlbL1z': ('dedust', 'DeDust'),
+    'EQAPNsPBuWKYUKK5dgxNB7eHVP8Wbs1patByPFG9nvk4jAGx': ('dedust', 'DeDust'),
+    'EQCLHtW4deYNGaa67iv8U_LQXgTs8aiwClGycpBflKGNRyy4': ('stonfi', 'STON.fi'),
+    'EQAJo9Tv7Nmj0sCONj3BQQguk9ZHkvDmkR8k-sMXK--Y7RSk': ('dedust', 'DeDust'),
+}
 TX_HASH = re.compile(r"[a-f0-9]{64}")
 
 

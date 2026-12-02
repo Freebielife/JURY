@@ -8,10 +8,54 @@
     "owner": "Freebielife",
     "repo": "JURY"
   },
-  "pools": [],
-  "primary_pool": null,
+  "pools": [
+    {
+      "address": "EQBSjZLmojVcR7c8rMmvWNkhju4gWD-Klt0QnsUUIZMcaezW",
+      "dex": "dedust",
+      "quote": "TON",
+      "evidence": "https://tonapi.io/v2/accounts/EQBSjZLmojVcR7c8rMmvWNkhju4gWD-Klt0QnsUUIZMcaezW/events?limit=30"
+    },
+    {
+      "address": "EQBKkUTE675HzYjRrm-Daxlnk3F-8vDUt79lFhqJG3jfaDSK",
+      "dex": "dedust",
+      "quote": "TON",
+      "evidence": "https://tonapi.io/v2/accounts/EQBKkUTE675HzYjRrm-Daxlnk3F-8vDUt79lFhqJG3jfaDSK/events?limit=30"
+    },
+    {
+      "address": "EQB3mFpnHxwnBTsEEiC1T5-swEXMIuXwvI8MrP7nkMvDNEU-",
+      "dex": "dedust",
+      "quote": "TON",
+      "evidence": "https://tonapi.io/v2/accounts/EQB3mFpnHxwnBTsEEiC1T5-swEXMIuXwvI8MrP7nkMvDNEU-/events?limit=30"
+    },
+    {
+      "address": "EQA0SP7dEI9oRQIOOjNwMUVSh-YQNXqV_Q2dfUDHlERlbL1z",
+      "dex": "dedust",
+      "quote": "TON",
+      "evidence": "https://tonapi.io/v2/accounts/EQA0SP7dEI9oRQIOOjNwMUVSh-YQNXqV_Q2dfUDHlERlbL1z/events?limit=30"
+    },
+    {
+      "address": "EQAPNsPBuWKYUKK5dgxNB7eHVP8Wbs1patByPFG9nvk4jAGx",
+      "dex": "dedust",
+      "quote": "TON",
+      "evidence": "https://tonapi.io/v2/accounts/EQAPNsPBuWKYUKK5dgxNB7eHVP8Wbs1patByPFG9nvk4jAGx/events?limit=30"
+    },
+    {
+      "address": "EQCLHtW4deYNGaa67iv8U_LQXgTs8aiwClGycpBflKGNRyy4",
+      "dex": "stonfi",
+      "quote": "TON",
+      "evidence": "https://tonapi.io/v2/accounts/EQCLHtW4deYNGaa67iv8U_LQXgTs8aiwClGycpBflKGNRyy4/events?limit=30"
+    },
+    {
+      "address": "EQAJo9Tv7Nmj0sCONj3BQQguk9ZHkvDmkR8k-sMXK--Y7RSk",
+      "dex": "dedust",
+      "quote": "TON",
+      "evidence": "https://tonapi.io/v2/accounts/EQAJo9Tv7Nmj0sCONj3BQQguk9ZHkvDmkR8k-sMXK--Y7RSk/events?limit=30"
+    }
+  ],
+  "primary_pool": "EQBSjZLmojVcR7c8rMmvWNkhju4gWD-Klt0QnsUUIZMcaezW",
   "links": {
-    "website": "https://telemarket.org"
+    "website": "https://telemarket.org",
+    "telegram": "https://t.me/telemarket"
   },
   "services": {
     "UQD4uGNdB4a3f52mYOZf0x1nCmdd1DAvrLppL0a1cetTYCQx": "Binance",
@@ -32,8 +76,8 @@
     "checked_at": "2026-11-26"
   },
   "coverage": {
-    "pools": "unverified: GeckoTerminal HTTP 404; STON.fi and DeDust HTTP 403",
-    "telegram": "no verified project channel found"
+    "pools": "Seven native pairs verified against successful TonAPI swaps, 2026-12-02; other pairs are discovery-only",
+    "telegram": "https://t.me/telemarket"
   },
   "service_provenance": {
     "0:f8b8635d0786b77f9da660e65fd31d670a675dd4302facba692f46b571eb5360": {
@@ -54,7 +98,7 @@
   },
   "methodology": {
     "valuation": "last observed swap in primary_pool times CURRENT total supply; not circulating market cap",
-    "primary_pool": null,
+    "primary_pool": "EQBSjZLmojVcR7c8rMmvWNkhju4gWD-Klt0QnsUUIZMcaezW",
     "sellers": "sum of successful supported native TON swap sales; service roles excluded",
     "holders": "balances excluding known services and identified contracts; unclassified accounts may remain until verified",
     "burns": "accepted burn notifications and zero-address transfers shown as distinct evidence",
@@ -73,6 +117,6 @@
       "emoji": null,
       "file": "web/project-flag.webp"
     },
-    "channel": null
+    "channel": "https://t.me/telemarket"
   }
 }

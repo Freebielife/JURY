@@ -1,6 +1,7 @@
 """Shared release metadata, identity checks and atomic standalone publishing."""
 import base64
 import binascii
+import copy
 import json
 import os
 import re
@@ -8,6 +9,17 @@ from pathlib import Path
 
 VERSION = "1.3.0"
 DEFAULT_MAX_HTML_BYTES = 2_500_000
+
+
+def embedded_snapshot(snapshot):
+    """Keep the offline HTML bounded; the optional live loader fetches the full archive."""
+    result = copy.deepcopy(snapshot)
+    section = result.get("trades")
+    if section and len(section.get("rows", [])) > 4000:
+        section["rows"] = section["rows"][:4000]
+        section["since"] = max(section["since"], min(row["time"] for row in section["rows"]))
+        result["errors"] = sorted(set(result.get("errors", [])) | {"tradeHistory"})
+    return result
 
 
 def canonical_address(value):

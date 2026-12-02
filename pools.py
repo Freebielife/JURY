@@ -1,41 +1,36 @@
-"""Discover indexed trading pools by jetton master without changing the trade feed."""
+"""Discover JURY pools using the exact master (including workchain -1)."""
 from decimal import Decimal
-from urllib.parse import urlencode
-
 from assets import MASTER, fetch
-from badges import raw_friendly
+from scripts.project_runtime import canonical_address
 
-API = "https://api.geckoterminal.com/api/v2"
+API = "https://api.dexscreener.com"
 NATIVE = "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c"
 
-
 def collect(now, master=MASTER):
-    token = raw_friendly(master)
+    token = canonical_address(master)
     rows = {}
-    for page in range(1, 11):
-        query = urlencode({"include": "base_token,quote_token,dex", "page": page})
-        result = fetch(f"/networks/ton/tokens/{master}/pools?{query}", api=API)
-        included = {item["id"]: item["attributes"] for item in result.get("included", [])}
-        for entry in result["data"]:
-            attributes, relations = entry["attributes"], entry["relationships"]
-            bases = [relations[k]["data"]["id"] for k in ("base_token", "quote_token")]
-            tokens = [id_.removeprefix("ton_") for id_ in bases]
-            sides = [raw_friendly(address) for address in tokens]
-            if sides.count(token) != 1:
-                raise ValueError("Unexpected assets in pool")
-            other = 1 - sides.index(token)
-            address = attributes["address"]
-            dex = relations["dex"]["data"]["id"]
-            reserve = attributes.get("reserve_in_usd")
-            if reserve is not None and (not Decimal(reserve).is_finite() or Decimal(reserve) < 0):
-                raise ValueError("Invalid liquidity")
-            rows[raw_friendly(address)] = {
-                "address": address,
-                "token": tokens[other],
-                "symbol": "TON" if tokens[other] == NATIVE else included[bases[other]]["symbol"],
-                "dex": included.get(dex, {}).get("name", dex),
-                "liquidityUsd": reserve,
-            }
-        if len(result["data"]) < 20:
-            return {"asOf": now, "rows": list(rows.values())}
-    raise RuntimeError("Pool pagination limit reached")
+    pairs = fetch(f"/token-pairs/v1/ton/{master}", api=API)
+    if not isinstance(pairs, list) or not pairs:
+        raise ValueError("No indexed JURY pairs returned")
+    for pair in pairs:
+        if pair.get("chainId") != "ton":
+            continue
+        sides = [pair["baseToken"], pair["quoteToken"]]
+        raw = [canonical_address(side["address"]) for side in sides]
+        if raw.count(token) != 1:
+            continue
+        other = sides[1 - raw.index(token)]
+        address = pair["pairAddress"]
+        reserve = (pair.get("liquidity") or {}).get("usd")
+        if reserve is not None and (not Decimal(str(reserve)).is_finite() or reserve < 0):
+            raise ValueError("Invalid liquidity")
+        dex = pair["dexId"]
+        rows[canonical_address(address)] = {
+            "address": address, "token": other["address"],
+            "symbol": "GRAM" if canonical_address(other["address"]) == canonical_address(NATIVE) else other["symbol"],
+            "dex": {"dedust": "DeDust", "stonfi": "STON.fi"}.get(dex, dex),
+            "liquidityUsd": reserve,
+        }
+    if not rows:
+        raise ValueError("No exact-contract pools indexed")
+    return {"asOf": now, "source": "DEX Screener", "rows": list(rows.values())}

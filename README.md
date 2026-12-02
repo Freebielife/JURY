@@ -25,10 +25,10 @@ Run `python3 build.py` for an atomic bundle and `build/report.json` size report.
 No external fonts, scripts or images are needed to render the saved page. Fresh data checks and manual wallet lookups require network access.
 Cloudflare dispatch registration and GitHub repository access remain separate deployment steps. No credentials go into HTML.
 
-## JURY: verified scope (2026-11-26)
+## JURY: verified scope (2026-12-02)
 
 Exact raw master: `-1:bf7e01ea11ccc2b302e99c112822f832aee254be7fd00ede5046379c63cc3796`. Friendly address retains workchain -1. Decimals: 9, verified with TonAPI. The user-provided attachment is used for both hero and section artwork by explicit instruction.
 
-No pools are configured: GeckoTerminal returned HTTP 404 for the exact token, while STON.fi and DeDust APIs returned HTTP 403. These failures do not establish absence of trading. No prices, sellers, trades or capitalization are fabricated. No verified Telegram channel was found; the official website and Oracle DAO links are used.
+Seven native GRAM (formerly TON) pairs are configured after verifying successful swaps involving the exact master via TonAPI: six DeDust pairs and one STON.fi pair. The primary pair is `EQBSjZLmojVcR7c8rMmvWNkhju4gWD-Klt0QnsUUIZMcaezW`, selected by the largest observed USD liquidity. The DEX Screener exact-token endpoint supplies pool discovery and indexed liquidity, including non-native pairs; only configured native pairs enter the transaction feed and seller rankings. The market-cap chart uses the primary pair's observed swaps, not the indexed market cap. Sources: `project.json` pool evidence, <https://api.dexscreener.com/token-pairs/v1/ton/Ef-_fgHqEczCswLpnBEoIvgyruJUvn_QDt5QRjecY8w3lr2i>, <https://t.me/telemarket>. No prices, sellers or transactions are fabricated.
 
 Existing validate.yml is retained. update.yml supports the existing external workflow_dispatch mechanism. The live Cloudflare scheduler registry is not modified, and its JURY registration cannot be independently verified here. Publication in main is distinct from uploading to TON Storage.

@@ -3,7 +3,7 @@ import base64
 import json
 from pathlib import Path
 from scripts.icon_pack import embedded_script
-from scripts.project_runtime import publish_html
+from scripts.project_runtime import publish_html, embedded_snapshot
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
@@ -32,7 +32,7 @@ if (WEB / "project-background.webp").exists():
     background = "data:image/webp;base64," + base64.b64encode(
         (WEB / "project-background.webp").read_bytes()).decode("ascii")
 template = template.replace("__PROJECT_ART__", art).replace("__PROJECT_BG__", background)
-snapshot = json.loads((ROOT / "data/snapshot.json").read_text())
+snapshot = embedded_snapshot(json.loads((ROOT / "data/snapshot.json").read_text()))
 payload = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
 result = template.replace("__SNAPSHOT__", payload)
 if any(x in result for x in ("/*APP*/", "/*STYLE*/", "/*LOADER*/", "/*MARKET_CAP*/",
