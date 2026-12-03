@@ -1,5 +1,6 @@
 """Bundle a configured, independent observatory into one HTML file."""
 import base64
+import hashlib
 import json
 from pathlib import Path
 from scripts.icon_pack import embedded_script
@@ -18,6 +19,13 @@ for marker, filename in (
     if filename == "style.css":
         content += "\n" + (WEB / "telegram-taste.css").read_text()
     template = template.replace(marker, content)
+# Embed each graphic once, even when many pool cards use the same flag.
+graphics = []
+for folder, prefix in (("flags", "flag"), ("old-icons", "old")):
+    for path in sorted((ROOT / "assets" / folder).glob("*.webp")):
+        data = base64.b64encode(path.read_bytes()).decode("ascii")
+        graphics.append(f'--{prefix}-{path.stem}: url("data:image/webp;base64,{data}");')
+template = template.replace("/*JURY_GRAPHICS*/", ":root{" + "".join(graphics) + "}")
 template = template.replace("/*ICONS*/", embedded_script())
 if (WEB / "project-logo.webp").exists():
     art = "data:image/webp;base64," + base64.b64encode((WEB / "project-logo.webp").read_bytes()).decode("ascii")
@@ -38,4 +46,5 @@ result = template.replace("__SNAPSHOT__", payload)
 if any(x in result for x in ("/*APP*/", "/*STYLE*/", "/*LOADER*/", "/*MARKET_CAP*/",
                              "__PROJECT_ART__", "__PROJECT_BG__", "__BADGE_")):
     raise ValueError("Unresolved template marker")
-publish_html(ROOT, result, snapshot)
+build_id = hashlib.sha256(result.encode("utf-8")).hexdigest()[:10]
+publish_html(ROOT, result.replace("__BUILD_ID__", build_id), snapshot)

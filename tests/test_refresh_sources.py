@@ -36,6 +36,11 @@ class RefreshSourcesTests(unittest.TestCase):
             patch.object(runner.domains, 'enrich', return_value={'asOf': NOW, 'byWallet': {}}),
             patch.object(runner.badges, 'refresh_fragment_numbers', return_value={'asOf': NOW, 'byWallet': {}}),
         ]
+        if hasattr(runner, "supply"):
+            mocks.extend([
+                patch.object(runner.supply, 'staking', return_value={'asOf': NOW, 'principal': '0'}),
+                patch.object(runner.supply, 'vesting', return_value={'asOf': NOW, 'reserved': '0'}),
+            ])
         from contextlib import ExitStack
         with ExitStack() as stack:
             for mock in mocks:
